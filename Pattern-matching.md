@@ -71,7 +71,7 @@ The matcher can be converted to `Func<>` to be called later on.
 
      m("bird");   // here is matching actually runs
 
-The `hello world` for pattern matching is the factorial calculation. Let's review this example. We define `factorial` function:
+The *hello world* for pattern matching is the factorial calculation. Let's review this example. We define `factorial` function:
 
     int factorial(int n) => n.ToMaybe().Match()
             .With(0, 1, _ => 1)
