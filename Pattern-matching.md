@@ -127,7 +127,7 @@ The library makes matching of the list elements as simple as matching of the sca
                      .With((h, t) => Tuple.Create(h.ToUpper(), t))
                      .Do(); 
  
-                     // result is Tuple("GOOD MORNING", 2)
+                     // result is Tuple("GOOD MORNING", List<string> {"good afternoon", "good evening"})
 
 
 To check if the list is empty you can use `Empty` case:
