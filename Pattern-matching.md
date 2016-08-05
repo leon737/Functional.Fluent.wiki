@@ -138,4 +138,13 @@ To check if the list is empty you can use `Empty` case:
                 .Empty(() => "List is empty")
                 .Do();
 
+Let's review the example of the function that sums the even number in the list.
+
+    int sum_even(IEnumerable<int> value) => value.ToMaybe().Match()
+           .With(v => v % 2 == 0, (head, tail) => head + sum_even(tail))
+           .With((_, tail) => sum_even(tail))
+           .Empty(() => 0)
+           .Do();
+
+
 
