@@ -58,6 +58,21 @@ The same works for exact values:
                 .Else(x => x + " can do something else")
                 .Do();
 
+The matcher can be converted to `Func<>` to be called later on. 
+
+     var m = new Matcher<string, string>
+     {
+         {x => x == "bird", x => x + " can fly"},
+         {x => x == "fox", x => x + " can run"},
+         {x => true, x => x + " can do something else"},
+      }.ToFunc();
+
+     ...
+
+     m("bird");   // here is matching actually runs
+
+
+
 
 ## Type pattern matching
 
