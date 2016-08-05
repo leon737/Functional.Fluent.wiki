@@ -73,4 +73,20 @@ To match the given type against the set of types use the `TypeMatcher`.
     string test1 = "a simple string";
     m.Match(test1); // returns "a simple string"
 
+Or using fluent syntax:
+
+    result = ((object) "string").ToMaybe().TypeMatch()
+                .With(Case.Is<string>(), s => s)
+                .With(Case.Is<StringBuilder>(), s => s.ToString())
+                .Else(_ => "that's an object")
+                .Do();
+
+The type matching can be enriched with predicates. The predicate allows to add additional test for the case:
+
+    result = ((object)"the long string").ToMaybe().TypeMatch()
+                .With(Case.Is<string>(), s => s.Length > 10, s => s + "!")
+                .With(Case.Is<string>(), s => s)
+                .With(Case.Is<StringBuilder>(), s => s.ToString())
+                .Else(_ => "that's an object")
+                .Do();
 
