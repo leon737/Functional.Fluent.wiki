@@ -105,3 +105,11 @@ The type matching can be enriched with predicates. The predicate allows to add a
                 .Else(_ => "that's an object")
                 .Do();
 
+## List pattern matching
+
+The library makes matching of the list elements as simple as matching of the scalar values. 
+
+    var list = new [] { "good morning", "good afternoon", "good evening" };
+    var result = list.ToMaybe().Match()
+                     .With((h, t) => Tuple.Create(h.ToUpper(), t))
+                     .Do(); // result is Tuple("GOOD MORNING", 2)
