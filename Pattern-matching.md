@@ -71,6 +71,19 @@ The matcher can be converted to `Func<>` to be called later on.
 
      m("bird");   // here is matching actually runs
 
+The `hello world` for pattern matching is the factorial calculation. Let's review this example. We define `factorial` function:
+
+    int factorial(int n) => n.ToMaybe().Match()
+            .With(0, 1, _ => 1)
+            .Else(v => v* factorial(v - 1))
+            .Do();
+
+
+Now we can call this function:
+
+    result = factorial(5) // will return 120
+
+
 
 
 
@@ -112,4 +125,17 @@ The library makes matching of the list elements as simple as matching of the sca
     var list = new [] { "good morning", "good afternoon", "good evening" };
     var result = list.ToMaybe().Match()
                      .With((h, t) => Tuple.Create(h.ToUpper(), t))
-                     .Do(); // result is Tuple("GOOD MORNING", 2)
+                     .Do(); 
+ 
+                     // result is Tuple("GOOD MORNING", 2)
+
+
+To check if the list is empty you can use `Empty` case:
+
+    var list = new List<string>();
+    var result = list.ToMaybe().Match()
+                .With((h, t) => h.ToUpper())
+                .Empty(() => "List is empty")
+                .Do();
+
+
