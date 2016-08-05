@@ -5,7 +5,7 @@ The library supports the following:
 
 - Maybe monad (XLinq support included)
 - Result monad
-- Pattern matching
+- [Pattern matching](https://github.com/leon737/Functional.Fluent/wiki/Pattern-matching)
 - IDisposable objects `using` chaining
 
 ## Maybe monad
