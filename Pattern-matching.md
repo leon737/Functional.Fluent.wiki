@@ -50,7 +50,7 @@ The library follow the concept of fluent code style, so it tries to provide the 
                 .Else(x => x + " can do something else")
                 .Do();
 
-Same works for exact values:
+The same works for exact values:
 
     result = "fox".ToMaybe().Match()
                 .With("bird", x => x + " can fly")
