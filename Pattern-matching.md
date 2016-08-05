@@ -1,6 +1,6 @@
 The one of the fundamental thing in functional way programming is the pattern matching. Unfortunately, the C# does not provide a native support of this concept. To fill this gap the **Functional.Fluent** library offers the implementation of this feature including type pattern matching and list pattern matching.
 
-## Pattern matching of values
+## Value pattern matching
 
 The most obvious way to imitate the matching is to use `ApplyIf` bunch of methods. Look at the example below:
 
@@ -29,4 +29,48 @@ If you want to match just against the exact values then review a simplified form
         {x => true, x => x.ToString() + " is something other"}  
     };
     var r = m.Match(4);
+
+The case can accept not only the single value but the collection of values:
+
+    var m = new Matcher<int, string>
+    {
+        {new[] {2, 4, 6}, x => x.ToString() + " is two or four or six"},
+        {new[] {3, 5, 7}, x => x.ToString() + " is three or five or seven"},
+        {x => true, x => x.ToString() + " is something other"}  
+    };
+    var r = m.Match(i);
+
+### Fluent syntax
+
+The library follow the concept of fluent code style, so it tries to provide the ability to write code in fluent way for every bit of it. The same is true for pattern matching feature.
+
+    result = "fox".ToMaybe().Match()
+                .With(x => x == "bird", x => x + " can fly")
+                .With(x => x == "fox", x => x + " can run")
+                .Else(x => x + " can do something else")
+                .Do();
+
+Same works for exact values:
+
+    result = "fox".ToMaybe().Match()
+                .With("bird", x => x + " can fly")
+                .With("fox", x => x + " can run")
+                .Else(x => x + " can do something else")
+                .Do();
+
+
+## Type pattern matching
+
+To match the given type against the set of types use the `TypeMatcher`. 
+
+
+    var m = new TypeMatcher<string>
+    {
+        { Case.Is<string>(), s => s},
+        { Case.Is<StringBuilder>(), s => s.ToString()}
+    };
+
+    string test1 = "a simple string";
+    m.Match(test1); // returns "a simple string"
+
 
