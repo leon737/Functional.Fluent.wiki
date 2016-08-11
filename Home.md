@@ -7,6 +7,8 @@ The library supports the following:
 - Result monad
 - [Pattern matching](https://github.com/leon737/Functional.Fluent/wiki/Pattern-matching)
 - IDisposable objects `using` chaining
+- Functions currying and partial application
+- Special kind of the state monad for 'function' objects
 
 ## Maybe monad
 
