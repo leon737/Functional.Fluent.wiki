@@ -103,7 +103,7 @@ To match the given type against the set of types use the `TypeMatcher`.
 
 Or using fluent syntax:
 
-    result = ((object) "string").ToMaybe().TypeMatch()
+    result = ((object) "string").ToM().TypeMatch()
                 .With(Case.Is<string>(), s => s)
                 .With(Case.Is<StringBuilder>(), s => s.ToString())
                 .Else(_ => "that's an object")
@@ -111,7 +111,7 @@ Or using fluent syntax:
 
 The type matching can be enriched with predicates. The predicate allows to add additional test for the case:
 
-    result = ((object)"the long string").ToMaybe().TypeMatch()
+    result = ((object)"the long string").ToM().TypeMatch()
                 .With(Case.Is<string>(), s => s.Length > 10, s => s + "!")
                 .With(Case.Is<string>(), s => s)
                 .With(Case.Is<StringBuilder>(), s => s.ToString())
@@ -123,7 +123,7 @@ The type matching can be enriched with predicates. The predicate allows to add a
 The library makes matching of the list elements as simple as matching of the scalar values. 
 
     var list = new [] { "good morning", "good afternoon", "good evening" };
-    var result = list.ToMaybe().Match()
+    var result = list.ToM().Match()
                      .With((h, t) => Tuple.Create(h.ToUpper(), t))
                      .Do(); 
  
@@ -133,14 +133,14 @@ The library makes matching of the list elements as simple as matching of the sca
 To check if the list is empty you can use `Empty` case:
 
     var list = new List<string>();
-    var result = list.ToMaybe().Match()
+    var result = list.ToM().Match()
                 .With((h, t) => h.ToUpper())
                 .Empty(() => "List is empty")
                 .Do();
 
 Let's review the example of the function that sums the even number in the list:
 
-    int sum_even(IEnumerable<int> value) => value.ToMaybe().Match()
+    int sum_even(IEnumerable<int> value) => value.ToM().Match()
            .With(v => v % 2 == 0, (head, tail) => head + sum_even(tail))
            .With((_, tail) => sum_even(tail))
            .Empty(() => 0)
