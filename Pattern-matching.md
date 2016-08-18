@@ -5,7 +5,7 @@ The one of the fundamental thing in functional way programming is the pattern ma
 The most obvious way to imitate the matching is to use `ApplyIf` bunch of methods. Look at the example below:
 
     var s = "fox";
-    var r = s.ToMaybe()
+    var r = s.ToM()
        .ApplyIf(x => x == "bird", x => x + " can fly")
        .ApplyIf(x => x == "fox", x => x + " can run");
 
@@ -44,7 +44,7 @@ The case can accept not only the single value but the collection of values:
 
 The library follow the concept of fluent code style, so it tries to provide the ability to write code in fluent way for every bit of it. The same is true for pattern matching feature.
 
-    result = "fox".ToMaybe().Match()
+    result = "fox".ToM().Match()
                 .With(x => x == "bird", x => x + " can fly")
                 .With(x => x == "fox", x => x + " can run")
                 .Else(x => x + " can do something else")
@@ -52,7 +52,7 @@ The library follow the concept of fluent code style, so it tries to provide the 
 
 The same works for exact values:
 
-    result = "fox".ToMaybe().Match()
+    result = "fox".ToM().Match()
                 .With("bird", x => x + " can fly")
                 .With("fox", x => x + " can run")
                 .Else(x => x + " can do something else")
@@ -73,7 +73,7 @@ The matcher can be converted to `Func<>` to be called later on.
 
 The *hello world* for pattern matching is the factorial calculation. Let's review this example. We define `factorial` function:
 
-    int factorial(int n) => n.ToMaybe().Match()
+    int factorial(int n) => n.ToM().Match()
             .With(0, 1, _ => 1)
             .Else(v => v* factorial(v - 1))
             .Do();
