@@ -44,7 +44,7 @@ The case can accept not only the single value but the collection of values:
 
 The library follow the concept of fluent code style, so it tries to provide the ability to write code in fluent way for every bit of it. The same is true for pattern matching feature.
 
-    result = "fox".ToM().Match()
+    result = "fox".Match()
                 .With(x => x == "bird", x => x + " can fly")
                 .With(x => x == "fox", x => x + " can run")
                 .Else(x => x + " can do something else")
@@ -52,7 +52,7 @@ The library follow the concept of fluent code style, so it tries to provide the 
 
 The same works for exact values:
 
-    result = "fox".ToM().Match()
+    result = "fox".Match()
                 .With("bird", x => x + " can fly")
                 .With("fox", x => x + " can run")
                 .Else(x => x + " can do something else")
@@ -73,7 +73,7 @@ The matcher can be converted to `Func<>` to be called later on.
 
 The *hello world* for pattern matching is the factorial calculation. Let's review this example. We define `factorial` function:
 
-    int factorial(int n) => n.ToM().Match()
+    int factorial(int n) => n.Match()
             .With(0, 1, _ => 1)
             .Else(v => v* factorial(v - 1))
             .Do();
@@ -103,7 +103,7 @@ To match the given type against the set of types use the `TypeMatcher`.
 
 Or using fluent syntax:
 
-    result = ((object) "string").ToM().TypeMatch()
+    result = ((object) "string").TypeMatch()
                 .With(Case.Is<string>(), s => s)
                 .With(Case.Is<StringBuilder>(), s => s.ToString())
                 .Else(_ => "that's an object")
@@ -111,7 +111,7 @@ Or using fluent syntax:
 
 The type matching can be enriched with predicates. The predicate allows to add additional test for the case:
 
-    result = ((object)"the long string").ToM().TypeMatch()
+    result = ((object)"the long string").TypeMatch()
                 .With(Case.Is<string>(), s => s.Length > 10, s => s + "!")
                 .With(Case.Is<string>(), s => s)
                 .With(Case.Is<StringBuilder>(), s => s.ToString())
@@ -123,7 +123,7 @@ The type matching can be enriched with predicates. The predicate allows to add a
 The library makes matching of the list elements as simple as matching of the scalar values. 
 
     var list = new [] { "good morning", "good afternoon", "good evening" };
-    var result = list.ToM().Match()
+    var result = list.Match()
                      .With((h, t) => Tuple.Create(h.ToUpper(), t))
                      .Do(); 
  
@@ -133,14 +133,14 @@ The library makes matching of the list elements as simple as matching of the sca
 To check if the list is empty you can use `Empty` case:
 
     var list = new List<string>();
-    var result = list.ToM().Match()
+    var result = list.Match()
                 .With((h, t) => h.ToUpper())
                 .Empty(() => "List is empty")
                 .Do();
 
 Let's review the example of the function that sums the even number in the list:
 
-    int sum_even(IEnumerable<int> value) => value.ToM().Match()
+    int sum_even(IEnumerable<int> value) => value.Match()
            .With(v => v % 2 == 0, (head, tail) => head + sum_even(tail))
            .With((_, tail) => sum_even(tail))
            .Empty(() => 0)
