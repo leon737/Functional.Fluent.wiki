@@ -7,6 +7,8 @@ The library supports the following:
 - [Result monad](https://github.com/leon737/Functional.Fluent/wiki/Result-monad)
 - [State monad](https://github.com/leon737/Functional.Fluent/wiki/State-monad)
 - [Pattern matching](https://github.com/leon737/Functional.Fluent/wiki/Pattern-matching)
+- [Record types](https://github.com/leon737/Functional.Fluent/wiki/Record-types)
+- [Tuple extensions](https://github.com/leon737/Functional.Fluent/wiki/Tuple-extensions)
 - [IDisposable objects `using` chaining](https://github.com/leon737/Functional.Fluent/wiki/Disposable-types'-helper)
 - [Functions currying and partial application](https://github.com/leon737/Functional.Fluent/wiki/Functions'-extensions)
 - [Special kind of the state monad for 'function' objects](https://github.com/leon737/Functional.Fluent/wiki/Functions'-extensions)
