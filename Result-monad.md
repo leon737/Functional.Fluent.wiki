@@ -105,7 +105,7 @@ In case if aggregate result is composed of more than 8 result values than compos
 	resultD == result.ElementAt(3)
 
 
-##Result builder
+## Result builder
 
 Is some scenarios you want to have not just a value and a market showing the success of calculation, but some other value telling what exactly goes wrong if the result is in failed state. That the `ResultBuilder` type is for.  The `Result` static type follows the *builder* pattern and provides two methods: `For` and `And`. Let's see how to make  the result value that looks very similar to the simple result value in success state.
 
@@ -117,7 +117,7 @@ This code creates the result value which stores the success integer value equals
 
 And this code creates the result value which stores string value linked to the error state and *can* store some integer success value. Please, note that you cannot create a result value with both success and fail values set. At every single moment the result can store the only one value - either success or fail ones. 
 
-##Twist
+## Twist
 
 Let's imagine a function returns a result value that stores the `maybe` value.  If you intend to chain that function call with subsequent processing of internal `maybe` value, than you could face with the sort of inconvenience. For such scenarios here is the special function named `Twist` that can unwrap result value, then unwrap internal monadic value, and then pack them in reverse order.
 
