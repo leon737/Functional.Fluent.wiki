@@ -5,7 +5,6 @@ The library supports the following:
 
 - [Maybe monad](https://github.com/leon737/Functional.Fluent/wiki/Maybe-monad) ([XLinq support](https://github.com/leon737/Functional.Fluent/wiki/XMaybe-monad) included)
 - [Result monad](https://github.com/leon737/Functional.Fluent/wiki/Result-monad)
-- [State monad](https://github.com/leon737/Functional.Fluent/wiki/State-monad)
 - [Pattern matching](https://github.com/leon737/Functional.Fluent/wiki/Pattern-matching)
 - [Record types](https://github.com/leon737/Functional.Fluent/wiki/Record-types)
 - [Tuple extensions](https://github.com/leon737/Functional.Fluent/wiki/Tuple-extensions)
