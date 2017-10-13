@@ -81,8 +81,13 @@ The attribute applied to the specific member of type overrides the application o
 		public DateTime Birthdate {get;set;}
 	}
 
+## Records merging
 
+It is possible to merge two records of the same type into single one. The operation takes first record and copies the defined values into new one. Then operation takes second one and copies the defined values that were undefined in the first one. The result will contain values from both records.
 
+	var personsWithGender = GetPersonsWithGenderSet();
+	var personsWithBirdthdate = GetPersonsWithBirthdateSet();
+	var persons = personsWithGender.Join(personsWithBirdthdate, 
+		p => p, p => p, (p1, p2) => p1.Merge(p2), typeof(Person)); 
 
-
-	
+In this scenario, `GetPersonsWithGenderSet` returns a collection of persons with gender property set, and `GetPersonsWithBirthdateSet` returns a collection of same persons with birthdate property set. Then we join both collections into single one using built-in record type comparer and merging properties that were leaved undefined after each method calls. The result is the collection of persons with gender and birthdate properties both set.
