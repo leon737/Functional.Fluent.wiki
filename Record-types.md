@@ -65,7 +65,23 @@ Full list of attributes is below.
 | DisableEqualityAttribute | Disables the equality operation for specific type or member of type |
 | EnableGetHashCodeAttribute | Enables the calculation of hash code for specific type or member of type |
 | DisableGetHashCodeAttribute | Disable the calculation of hash code for specific type or member of type |
-| 
+| EnableToStringAttribute | Enables the serialization of specific type or member of type to the string representation | 
+| DisableToStringAttribute | Disables the serialization of specific type or member of type to the string representation |
+| EnableMergeAttribute | Enables the merge of specific type or member of type |
+| DisableMergeAttribute | Disables the merge of specific type or member of type |
+
+The attribute applied to the specific member of type overrides the application of the same attribute class (equality, get hash code, to string or merge) to this type. For example, if you intend to check the equality of two person only by first and last names  then you can mark entiry record with `DisableEqualityAttribute` and mark the specific fields or properties with `EnableEqualityAttribute`.
+
+	[DisableEquality]
+	public class Person : Record<Person>
+	{
+		[EnableEquality] public string FirstName {get;set;}		
+		[EnableEquality] public string LastName {get;set;}	
+		public Gender Gender {get; set;}		
+		public DateTime Birthdate {get;set;}
+	}
+
+
 
 
 
