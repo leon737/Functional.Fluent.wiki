@@ -132,3 +132,39 @@ The same way it works in reverse order.
 	var result = maybe.Twist(); // Result<Maybe<Stream>>
 
 Now you can use all the power of result values while optionally accessing wrapped maybe value.
+
+## Basic types extensions
+
+It's very common scenario when you need to convert string value into one of the base type values. Among them are integers, booleans, date and times, unique identifiers, etc. Basic class library gives you a bunch of methods with output parameters like `TryParse` but it requires more code lines and increases code complexity. 
+This library offers you to use extension methods that return a result value, thus moving you to the area where you can easily handle with results using common way described above.
+
+| Target type | Extension method | Result value | 
+|-------------|------------------|--------------|
+| Boolean | `ToBool()` | `Result<bool>` |
+| DateTime | `ToDateTime()`<br/>`ToDateTime(DateTimeStyles, IFormatProvider)` <br/> `ToDateTime(string, DateTimeStyles, IFormatProvider)` | `Result<DateTime>` |
+| Guid | `ToGuid()` <br/> `ToGuid(string)` | `Result<Guid>` |
+| Int32 | `ToInt()` <br/> `ToInt(NumberStyles, IFormatProvider)` | `Result<int>` |
+| UInt32 | `ToUInt()` <br/> `ToUInt(NumberStyles, IFormatProvider)` | `Result<uint>` |
+| Int64| `ToLong()` <br/> `ToLong(NumberStyles, IFormatProvider)` | `Result<long>` |
+| UInt64| `ToULong()` <br/> `ToULong(NumberStyles, IFormatProvider)` | `Result<ulong>` |
+| Int16| `ToShort()` <br/> `ToShort(NumberStyles, IFormatProvider)` | `Result<short>` |
+| UInt16| `ToUShort()` <br/> `ToUShort(NumberStyles, IFormatProvider)` | `Result<ushort>` |
+
+
+## Throwing out of the output parameters
+
+By the way, you can convert any functions with output parameters to new one without them, but returning the result value. Imagine, you have old-school function 
+
+	bool GetSomeIntResult(SomeType parameter1, SomeType2 parameter2, out int intResult)
+
+ This function tries to return the its result via the output parameter and the status of the operation via the result value itself. Looks nasty! Just convert it into nice looking function: 
+
+	Result<int> GetSomeIntResultBetterVersion(SomeType parameter1, SomeType2 parameter2)
+
+ It is very easy using `Funcs.MakeResult` static call.
+
+	var func = Funcs.MakeResult<SomeType, SomeType2, int>(GetSomeIntResult);
+
+And just call it.
+
+	var result = func(value, value2);
